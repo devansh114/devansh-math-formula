@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+    color: white;
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 45px 20px 30px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+/* Main */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Search */
+
+.search-box {
+    text-align: center;
+    margin: 15px 0 35px;
+}
+
+#search {
+    width: 80%;
+    max-width: 600px;
+
+    padding: 18px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 17px;
+
+    outline: none;
+}
+
+/* Chapters */
+
+main > h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.chapters {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.chapters button {
+    padding: 22px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: white;
+    color: #333;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.chapters button:hover {
+    transform:
+        translateY(-5px)
+        scale(1.02);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0, 0, 0, 0.2);
+}
+
+/* Formula Box */
+
+#formula-box {
+    margin: 40px 0;
+
+    padding: 30px;
+
+    min-height: 180px;
+
+    background:
+        rgba(255, 255, 255, 0.15);
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+}
+
+#formula-box p {
+    margin-top: 15px;
+
+    font-size: 20px;
+
+    line-height: 1.8;
+}
+
+/* Important Formulas */
+
+.important {
+    margin: 45px 0;
+
+    text-align: center;
+}
+
+.important-card {
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    padding: 20px;
+
+    margin: 15px auto;
+
+    max-width: 750px;
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.25s;
+}
+
+.important-card:hover {
+    transform:
+        translateY(-4px);
+
+    background:
+        rgba(255, 255, 255, 0.25);
+}
+
+.important-card h3 {
+    margin-bottom: 10px;
+
+    font-size: 21px;
+}
+
+.important-card p {
+    font-size: 19px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+
+    padding: 30px;
+
+    margin-top: 20px;
+
+    opacity: 0.9;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .chapters {
+        grid-template-columns: 1fr;
+    }
+
+    #search {
+        width: 100%;
+    }
+}/* Calculator */
+
+.calculator {
+    margin: 50px auto;
+    max-width: 500px;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 25px;
+
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+}
+
+.calculator h2 {
+    margin-bottom: 25px;
+}
+
+#calcDisplay {
+    width: 100%;
+    padding: 18px;
+
+    border: none;
+    border-radius: 15px;
+
+    font-size: 22px;
+    text-align: right;
+
+    margin-bottom: 20px;
+
+    outline: none;
+}
+
+.calculator-buttons {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+.calculator-buttons button {
+    padding: 18px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: white;
+    color: #333;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.calculator-buttons button:hover {
+    transform: scale(1.05);
+}
+
+.calculator-buttons .clear {
+    grid-column: 1 / 5;
+
+    background: #ff6b6b;
+    color: white;
+}

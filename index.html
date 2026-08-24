@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Devansh Math Formula</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Devansh Math Formula</h1>
+        <p>Class 10 • Learn Formulas Easily</p>
+    </header>
+
+    <main>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search"
+                placeholder="🔍 Search a formula..."
+            >
+        </div>
+
+        <h2>📖 Mathematics Chapters</h2>
+
+        <section class="chapters">
+
+            <button onclick="showFormula('real')">
+                🔢 Real Numbers
+            </button>
+
+            <button onclick="showFormula('polynomials')">
+                📊 Polynomials
+            </button>
+
+            <button onclick="showFormula('linear')">
+                📈 Pair of Linear Equations
+            </button>
+
+            <button onclick="showFormula('quadratic')">
+                🧮 Quadratic Equations
+            </button>
+
+            <button onclick="showFormula('coordinate')">
+                📍 Coordinate Geometry
+            </button>
+
+            <button onclick="showFormula('triangles')">
+                🔺 Triangles
+            </button>
+
+            <button onclick="showFormula('circles')">
+                ⭕ Circles
+            </button>
+
+            <button onclick="showFormula('areas')">
+                📐 Areas & Volumes
+            </button>
+
+            <button onclick="showFormula('statistics')">
+                📊 Statistics
+            </button>
+
+            <button onclick="showFormula('probability')">
+                🎲 Probability
+            </button>
+
+        </section>
+
+        <div id="formula-box">
+            <h2>✨ Select a Chapter</h2>
+            <p>Click any chapter above to see its formulas.</p>
+        </div>
+<section class="important">
+    <h2>⭐ Important Formulas</h2>
+
+    <div class="important-card">
+        <h3>📍 Distance Formula</h3>
+        <p>d = √[(x₂ − x₁)² + (y₂ − y₁)²]</p>
+    </div>
+
+    <div class="important-card">
+        <h3>🧮 Quadratic Formula</h3>
+        <p>x = (−b ± √(b² − 4ac)) / 2a</p>
+    </div>
+
+    <div class="important-card">
+        <h3>⭕ Circle Area</h3>
+        <p>Area = πr²</p>
+    </div>
+
+    <div class="important-card">
+        <h3>🎲 Probability</h3>
+        <p>P(E) = Favourable outcomes / Total outcomes</p>
+    </div>
+</section>
+    </main>
+        <p>P(E) = Favourable outcomes / Total outcomes</p>
+    </div>
+</section>
+
+<!-- Calculator -->
+<section class="calculator">
+
+    <h2>🧮 Math Calculator</h2>
+
+    <input
+        type="text"
+        id="calcDisplay"
+        placeholder="Enter calculation"
+        readonly
+    >
+
+    <div class="calculator-buttons">
+
+        <button onclick="addCalc('7')">7</button>
+        <button onclick="addCalc('8')">8</button>
+        <button onclick="addCalc('9')">9</button>
+        <button onclick="addCalc('/')">÷</button>
+
+        <button onclick="addCalc('4')">4</button>
+        <button onclick="addCalc('5')">5</button>
+        <button onclick="addCalc('6')">6</button>
+        <button onclick="addCalc('*')">×</button>
+
+        <button onclick="addCalc('1')">1</button>
+        <button onclick="addCalc('2')">2</button>
+        <button onclick="addCalc('3')">3</button>
+        <button onclick="addCalc('-')">−</button>
+
+        <button onclick="addCalc('0')">0</button>
+        <button onclick="addCalc('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="addCalc('+')">+</button>
+
+        <button onclick="clearCalc()" class="clear">
+            Clear
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <footer>
+        <p>Made with ❤️ by Devansh</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
