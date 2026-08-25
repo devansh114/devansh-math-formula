@@ -1,0 +1,220 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quiz | Devansh Math Formula</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #1f4e79;
+            color: white;
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: #eef5ff;
+        }
+
+        #nextBtn, #restartBtn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #1f4e79;
+            color: white;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 Devansh Math Quiz</h1>
+    <p>Class 10 Mathematics</p>
+</header>
+
+<div class="quiz-container">
+
+    <div id="quiz">
+        <h2 id="question">Question</h2>
+
+        <div id="options"></div>
+
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <div id="result" style="display:none;"></div>
+
+    <button id="restartBtn" style="display:none;">
+        🔄 Try Again
+    </button>
+
+</div>
+
+<script>
+
+const questions = [
+    {
+        question: "What is the HCF of 12 and 18?",
+        options: ["2", "3", "6", "9"],
+        answer: "6"
+    },
+
+    {
+        question: "What is the value of √49?",
+        options: ["5", "6", "7", "8"],
+        answer: "7"
+    },
+
+    {
+        question: "What is the distance between (0,0) and (3,4)?",
+        options: ["3", "4", "5", "7"],
+        answer: "5"
+    },
+
+    {
+        question: "What is the common difference of 2, 5, 8, 11...?",
+        options: ["2", "3", "4", "5"],
+        answer: "3"
+    },
+
+    {
+        question: "What is the probability of getting a head when a fair coin is tossed?",
+        options: ["0", "1/4", "1/2", "1"],
+        answer: "1/2"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = null;
+
+const questionElement = document.getElementById("question");
+const optionsElement = document.getElementById("options");
+const nextButton = document.getElementById("nextBtn");
+const quizElement = document.getElementById("quiz");
+const resultElement = document.getElementById("result");
+const restartButton = document.getElementById("restartBtn");
+
+function loadQuestion() {
+
+    selectedAnswer = null;
+
+    const q = questions[currentQuestion];
+
+    questionElement.textContent =
+        `${currentQuestion + 1}. ${q.question}`;
+
+    optionsElement.innerHTML = "";
+
+    q.options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+        button.className = "option";
+
+        button.onclick = () => {
+
+            selectedAnswer = option;
+
+            document.querySelectorAll(".option")
+                .forEach(btn => btn.style.background = "#fff");
+
+            button.style.background = "#dcecff";
+        };
+
+        optionsElement.appendChild(button);
+    });
+}
+
+nextButton.onclick = () => {
+
+    if (selectedAnswer === null) {
+        alert("Please select an answer!");
+        return;
+    }
+
+    if (selectedAnswer === questions[currentQuestion].answer) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        quizElement.style.display = "none";
+
+        resultElement.style.display = "block";
+
+        resultElement.textContent =
+            `🎉 Your Score: ${score} / ${questions.length}`;
+
+        restartButton.style.display = "block";
+    }
+};
+
+restartButton.onclick = () => {
+
+    currentQuestion = 0;
+    score = 0;
+
+    resultElement.style.display = "none";
+    restartButton.style.display = "none";
+    quizElement.style.display = "block";
+
+    loadQuestion();
+};
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
+```
